@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Life Calculator</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgb(34, 10, 66);
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        .calculator {
+            background: black;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            width: 350px;
+        }
+
+        input {
+            padding: 8px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 16px;
+        }
+
+        .back-btn {
+            display: block;
+            margin-top: 20px;
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <h2>Life Calculator</h2>
+    <p>Select your Date of Birth:</p>
+    <input type="date" id="dob">
+    <br>
+    <button onclick="calculateAge()">Calculate</button>
+
+    <div class="result" id="result"></div>
+
+    <a href="projects.html" class="back-btn">Back to Projects</a>
+</div>
+
+<script>
+function calculateAge() {
+    const dobInput = document.getElementById("dob").value;
+    if (!dobInput) {
+        document.getElementById("result").innerText = "Please select a date.";
+        return;
+    }
+
+    const dob = new Date(dobInput);
+    const today = new Date();
+
+    let years = today.getFullYear() - dob.getFullYear();
+    let months = today.getMonth() - dob.getMonth();
+    let days = today.getDate() - dob.getDate();
+
+    if (days < 0) {
+        months--;
+        const previousMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+        days += previousMonth.getDate();
+    }
+
+    if (months < 0) {
+        years--;
+        months += 12;
+    }
+
+    document.getElementById("result").innerText =
+        `You have lived ${years} years, ${months} months, and ${days} days.`;
+}
+</script>
+
+</body>
+</html>

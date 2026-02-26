@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile Page</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgb(34, 10, 66);
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            background: black;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgb(34, 10, 66);
+            width: 350px;
+            height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .container:hover {
+            background-color: rgb(50, 13, 99);
+        }
+
+        .profile-pic {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 15px auto;
+            border: 3px solid rgb(78, 29, 143);
+            background-color: white;
+        }
+
+        .bold-text {
+            font-weight: bold;
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .about-text {
+            font-size: 14px;
+            color: white;
+            margin-bottom: 20px;
+            padding: 0 10px;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"
+         alt="Profile Picture"
+         class="profile-pic">
+
+    <div class="bold-text">Hi I'm Shiva</div>
+
+    <div class="about-text">
+        I am a passionate web developer who enjoys creating clean and modern websites.
+        I love learning new technologies and turning ideas into real projects.
+    </div>
+
+    <div class="button-container">
+        <button onclick="window.open('https://linkedin.com', '_blank')">LinkedIn</button>
+        <button onclick="window.open('https://github.com', '_blank')">Github</button>
+        <button onclick="window.location.href='projects.html'">Project</button>
+    </div>
+</div>
+
+</body>
+</html>
